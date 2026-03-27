@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TYF Barber</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1e1e1e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #f0ede8;
+    --text-muted: #7a7670;
+    --danger: #e05a5a;
+    --success: #5ab88a;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .phone-wrap {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; flex-direction: column; min-height: 100vh; animation: fadeUp 0.35s ease; }
+  .screen.active { display: flex; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform: translateY(0); } }
+
+  /* ── SPLASH ── */
+  #splash {
+    background: var(--bg);
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+  }
+  .splash-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .splash-ring {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 60px rgba(201,168,76,0.18), inset 0 0 40px rgba(201,168,76,0.06);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 40px rgba(201,168,76,0.18), inset 0 0 40px rgba(201,168,76,0.06)} 50%{box-shadow:0 0 80px rgba(201,168,76,0.32), inset 0 0 60px rgba(201,168,76,0.12)} }
+  .splash-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+  .splash-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+  .splash-tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 220px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid rgba(201,168,76,0.4);
+    border-radius: 50px;
+    padding: 14px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:active { background: var(--gold-dim); }
+
+  /* ── HOME ── */
+  #home { padding: 0 0 100px; }
+  .home-header {
+    padding: 56px 24px 32px;
+    background: linear-gradient(180deg, #0f0f0f 0%, transparent 100%);
+    position: relative;
+  }
+  .home-header::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 0; right: 0; height: 60px;
+    background: radial-gradient(ellipse at 30% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .greeting { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 6px; }
+  .brand-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+  .brand-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 3px; margin-top: 2px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding: 0 24px;
+    margin-bottom: 14px;
+    margin-top: 32px;
+  }
+
+  /* Promo banner */
+  .promo-banner {
+    margin: 28px 24px 0;
+    background: linear-gradient(135deg, #1a1508 0%, #2a1f08 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden; position: relative;
+  }
+  .promo-banner::before {
+    content:'';
+    position: absolute; right: -20px; top: -20px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .promo-text h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .promo-text p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .promo-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .promo-price span { font-size: 16px; }
+
+  /* Service cards */
+  .cards-scroll {
+    display: flex; gap: 14px;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cards-scroll::-webkit-scrollbar { display: none; }
+  .service-card {
+    flex-shrink: 0;
+    width: 160px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    border: 1px solid #252525;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card.selected {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #1a1508 0%, #1e1a0a 100%);
+    box-shadow: 0 4px 24px rgba(201,168,76,0.15);
+  }
+  .service-card:active { transform: scale(0.97); }
+  .service-icon { font-size: 28px; margin-bottom: 12px; }
+  .service-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .service-location { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+  .service-price {
+    margin-top: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .check-badge {
+    position: absolute; top: 10px; right: 10px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--bg);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .service-card.selected .check-badge { opacity: 1; }
+
+  .book-btn-wrap { padding: 0 24px; margin-top: 28px; }
+  .book-btn-wrap .btn-primary { width: 100%; font-size: 16px; padding: 18px; }
+
+  /* ── BOOKING FLOW ── */
+  #booking { padding-bottom: 40px; }
+  .top-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 56px 24px 20px;
+  }
+  .back-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid #252525;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; color: var(--text);
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .back-btn:active { background: var(--surface2); }
+  .top-bar h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--gold); }
+
+  /* Steps indicator */
+  .steps { display: flex; gap: 6px; padding: 0 24px 24px; }
+  .step-dot {
+    height: 4px; border-radius: 2px;
+    background: #252525; flex: 1;
+    transition: all 0.35s;
+  }
+  .step-dot.active { background: var(--gold); }
+  .step-dot.done { background: rgba(201,168,76,0.4); }
+
+  /* Calendar */
+  .calendar-wrap { padding: 0 24px; }
+  .cal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .cal-month { font-weight: 600; font-size: 16px; }
+  .cal-nav {
+    display: flex; gap: 8px;
+  }
+  .cal-nav-btn {
+    width: 32px; height: 32px;
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 14px; color: var(--text);
+    transition: all 0.2s;
+  }
+  .cal-nav-btn:active { background: var(--surface2); }
+  .cal-days-header {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+  }
+  .cal-day-label {
+    text-align: center; font-size: 11px;
+    color: var(--text-muted); font-weight: 600;
+    letter-spacing: 0.5px; padding: 4px 0;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    position: relative;
+  }
+  .cal-cell.empty { pointer-events: none; }
+  .cal-cell.unavailable { color: #333; pointer-events: none; }
+  .cal-cell.available { color: var(--text); }
+  .cal-cell.available:active { background: var(--gold-dim); }
+  .cal-cell.today { border: 1px solid rgba(201,168,76,0.3); }
+  .cal-cell.selected { background: var(--gold); color: var(--bg); font-weight: 700; }
+  .cal-cell.available:not(.selected)::after {
+    content: '';
+    position: absolute; bottom: 4px;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* Time slots */
+  .time-section { padding: 24px 24px 0; }
+  .time-section h3 { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .time-section p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .slot {
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px; font-weight: 500;
+  }
+  .slot.selected { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+  .slot.taken { color: #333; pointer-events: none; text-decoration: line-through; }
+  .slot:active:not(.taken) { transform: scale(0.97); }
+
+  .continue-btn { margin: 28px 24px 0; }
+  .continue-btn .btn-primary { width: 100%; padding: 18px; font-size: 16px; }
+
+  /* Confirm screen */
+  #confirm { padding-bottom: 40px; }
+  .summary-card {
+    margin: 0 24px 24px;
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .summary-header {
+    background: linear-gradient(135deg, #1a1508, #2a1f08);
+    padding: 20px;
+    border-bottom: 1px solid #252525;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .summary-header .logo-sm {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .summary-header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .summary-rows { }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 14px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .label { color: var(--text-muted); font-size: 12px; }
+  .summary-row .value { font-weight: 600; }
+  .summary-row .price-value { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gold); }
+
+  /* Name input */
+  .name-section { padding: 0 24px 24px; }
+  .name-section label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; display: block; margin-bottom: 8px; }
+  .name-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .name-input:focus { border-color: rgba(201,168,76,0.5); }
+  .name-input::placeholder { color: var(--text-muted); }
+
+  /* Success */
+  #success {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    gap: 20px;
+  }
+  .success-ring {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(90,184,138,0.1);
+    border: 2px solid var(--success);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  #success h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 2px;
+    color: var(--success);
+  }
+  #success p { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 280px; }
+  .booking-ref {
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    text-align: center; width: 100%;
+  }
+  .booking-ref .ref-label { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 6px; }
+  .booking-ref .ref-code {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 4px; color: var(--gold);
+  }
+
+  /* ── ADMIN ── */
+  #admin { padding-bottom: 100px; }
+  .admin-header {
+    padding: 56px 24px 20px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .admin-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 2px; color: var(--gold);
+  }
+  .admin-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .notif-banner {
+    margin: 20px 24px;
+    background: linear-gradient(135deg, rgba(90,184,138,0.1), rgba(90,184,138,0.05));
+    border: 1px solid rgba(90,184,138,0.3);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; gap: 12px; align-items: flex-start;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+  .notif-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success); flex-shrink: 0; margin-top: 4px;
+    box-shadow: 0 0 8px var(--success);
+  }
+  .notif-text { font-size: 13px; line-height: 1.6; }
+  .notif-text strong { color: var(--success); }
+
+  .stats-row { display: flex; gap: 12px; padding: 0 24px 20px; }
+  .stat-card {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+  .bookings-list { padding: 0 24px; }
+  .booking-item {
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .booking-time-badge {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center; flex-shrink: 0;
+  }
+  .booking-time-badge .btime { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--gold); }
+  .booking-time-badge .bdate { font-size: 10px; color: var(--text-muted); }
+  .booking-info { flex: 1; }
+  .booking-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .booking-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px; padding: 3px 8px;
+    border-radius: 20px; font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .tag-home { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .tag-salon { background: rgba(90,90,240,0.1); color: #9090ff; border: 1px solid rgba(90,90,240,0.2); }
+  .booking-price { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--gold); }
+
+  /* Dispo editor */
+  .dispo-section { padding: 0 24px; margin-top: 8px; }
+  .dispo-day {
+    background: var(--surface);
+    border: 1px solid #252525;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .dispo-day-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dispo-day-header:active { background: var(--surface2); }
+  .dispo-day-name { font-weight: 600; font-size: 14px; }
+  .dispo-toggle {
+    width: 42px; height: 24px;
+    background: #252525;
+    border-radius: 12px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: pointer; border: none; flex-shrink: 0;
+  }
+  .dispo-toggle.on { background: var(--gold); }
+  .dispo-toggle::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: white; top: 3px; left: 3px;
+    transition: left 0.3s;
+  }
+  .dispo-toggle.on::after { left: 21px; }
+  .dispo-hours {
+    padding: 0 16px 14px;
+    display: none;
+    gap: 12px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .dispo-hours.open { display: flex; }
+  .time-input-group { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .time-input {
+    background: var(--bg);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    width: 80px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .time-input:focus { border-color: var(--gold); }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    padding: 12px 0 28px;
+    z-index: 100;
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 4px; cursor: pointer; transition: all 0.2s;
+    padding: 4px 0;
+  }
+  .nav-icon { font-size: 22px; transition: transform 0.2s; }
+  .nav-label { font-size: 10px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.5px; }
+  .nav-item.active .nav-icon { transform: scale(1.1); }
+  .nav-item.active .nav-label { color: var(--gold); }
+
+  /* Step content visibility */
+  .booking-step { display: none; }
+  .booking-step.active { display: block; }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+
+<!-- ── SPLASH ── -->
+<div class="screen active" id="splash">
+  <div class="splash-noise"></div>
+  <div class="splash-ring">
+    <div class="splash-logo">TYF</div>
+  </div>
+  <div style="text-align:center">
+    <div class="splash-subtitle">AFRO BARBER</div>
+  </div>
+  <div class="splash-tagline">Réservez votre coupe avec le meilleur barbier afro de Florence</div>
+  <div style="display:flex;flex-direction:column;gap:12px;width:100%;padding:0 40px">
+    <button class="btn-primary" onclick="showScreen('home')">Réserver une coupe</button>
+    <button class="btn-ghost" onclick="showScreen('admin')">Espace barbier</button>
+  </div>
+</div>
+
+<!-- ── HOME ── -->
+<div class="screen" id="home">
+  <div class="home-header">
+    <div class="greeting">BIENVENUE CHEZ</div>
+    <div class="brand-title">TYF BARBER</div>
+    <div class="brand-sub">FLORENCE · AFRO SPECIALIST</div>
+  </div>
+
+  <div class="promo-banner">
+    <div class="promo-text">
+      <h3>Coupe Afro Pro</h3>
+      <p>Twist, dreadlocks, fades,<br>Tresses & plus encore</p>
+    </div>
+    <div>
+      <div class="promo-price">10<span>€</span></div>
+      <div style="font-size:10px;color:var(--text-muted);text-align:center">SALON</div>
+    </div>
+  </div>
+
+  <div class="section-title">Choisir le service</div>
+
+  <div class="cards-scroll">
+    <div class="service-card" id="card-salon" onclick="selectService('salon')">
+      <div class="check-badge">✓</div>
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Au Salon</div>
+      <div class="service-location">Residenza Calamandrei, Florence</div>
+      <div class="service-price">10€</div>
+    </div>
+    <div class="service-card" id="card-home" onclick="selectService('home')">
+      <div class="check-badge">✓</div>
+      <div class="service-icon">🏠</div>
+      <div class="service-name">À Domicile</div>
+      <div class="service-location">À votre adresse</div>
+      <div class="service-price">15€</div>
+    </div>
+    <div class="service-card" id="card-salon2" onclick="selectService('salon2')" style="width:160px">
+      <div class="check-badge">✓</div>
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Coloriste</div>
+      <div class="service-location">Salon uniquement</div>
+      <div class="service-price">20€</div>
+    </div>
+  </div>
+
+  <div class="book-btn-wrap">
+    <button class="btn-primary" onclick="goBooking()">
+      Réserver maintenant →
+    </button>
+  </div>
+
+  <div class="section-title">Prochaines dispo</div>
+  <div style="padding:0 24px;display:flex;gap:10px">
+    <div style="background:var(--surface);border:1px solid #252525;border-radius:var(--radius-sm);padding:12px 14px;flex:1">
+      <div style="font-size:11px;color:var(--text-muted)">Lundi 31 mars</div>
+      <div style="font-size:13px;font-weight:600;margin-top:4px">10:00 · 14:00 · 16:00</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid #252525;border-radius:var(--radius-sm);padding:12px 14px;flex:1">
+      <div style="font-size:11px;color:var(--text-muted)">Mardi 1 avril</div>
+      <div style="font-size:13px;font-weight:600;margin-top:4px">11:00 · 15:00 · 17:00</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showScreen('home')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">ACCUEIL</div>
+    </div>
+    <div class="nav-item" onclick="showScreen('booking')">
+      <div class="nav-icon">📅</div>
+      <div class="nav-label">RÉSERVER</div>
+    </div>
+    <div class="nav-item" onclick="showScreen('admin')">
+      <div class="nav-icon">✂️</div>
+      <div class="nav-label">BARBIER</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BOOKING ── -->
+<div class="screen" id="booking">
+  <div class="top-bar">
+    <div class="back-btn" onclick="bookBack()">←</div>
+    <h2>RÉSERVATION</h2>
+  </div>
+  <div class="steps">
+    <div class="step-dot active" id="sdot1"></div>
+    <div class="step-dot" id="sdot2"></div>
+    <div class="step-dot" id="sdot3"></div>
+  </div>
+
+  <!-- Step 1: Calendar -->
+  <div class="booking-step active" id="bstep1">
+    <div class="section-title">Choisir une date</div>
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <div class="cal-month" id="cal-month-label">Mars 2026</div>
+        <div class="cal-nav">
+          <div class="cal-nav-btn" onclick="changeMonth(-1)">‹</div>
+          <div class="cal-nav-btn" onclick="changeMonth(1)">›</div>
+        </div>
+      </div>
+      <div class="cal-days-header">
+        <div class="cal-day-label">L</div>
+        <div class="cal-day-label">M</div>
+        <div class="cal-day-label">M</div>
+        <div class="cal-day-label">J</div>
+        <div class="cal-day-label">V</div>
+        <div class="cal-day-label">S</div>
+        <div class="cal-day-label">D</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="time-section" id="time-section" style="display:none">
+      <h3 id="time-section-title">Créneaux disponibles</h3>
+      <p id="time-section-sub">Sélectionnez un horaire</p>
+      <div class="slots-grid" id="slots-grid"></div>
+    </div>
+    <div class="continue-btn">
+      <button class="btn-primary" id="btn-step1" onclick="goStep(2)" disabled style="opacity:0.4">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Service select (if not already chosen) -->
+  <div class="booking-step" id="bstep2">
+    <div class="section-title" style="margin-top:8px">Service sélectionné</div>
+    <div style="padding:0 24px">
+      <div id="chosen-service-display" style="background:var(--surface);border:1px solid #252525;border-radius:var(--radius);padding:20px">
+      </div>
+    </div>
+    <div class="name-section" style="margin-top:24px">
+      <label>VOTRE PRÉNOM</label>
+      <input class="name-input" id="client-name" type="text" placeholder="Ex: Kofi, Amara, Jean...">
+    </div>
+    <div class="name-section">
+      <label>VOTRE NUMÉRO (pour confirmation)</label>
+      <input class="name-input" id="client-phone" type="tel" placeholder="+39 000 000 0000">
+    </div>
+    <div id="home-address-section" class="name-section" style="display:none">
+      <label>VOTRE ADRESSE</label>
+      <input class="name-input" id="client-address" type="text" placeholder="Via Roma 12, Florence...">
+    </div>
+    <div class="continue-btn">
+      <button class="btn-primary" onclick="goStep(3)">Confirmer la réservation →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Summary before confirm -->
+  <div class="booking-step" id="bstep3">
+    <div class="section-title" style="margin-top:8px">Récapitulatif</div>
+    <div class="summary-card">
+      <div class="summary-header">
+        <div>
+          <div class="logo-sm">TYF BARBER</div>
+          <p>Afro Specialist · Florence</p>
+        </div>
+      </div>
+      <div class="summary-rows">
+        <div class="summary-row"><span class="label">Client</span><span class="value" id="sum-name">—</span></div>
+        <div class="summary-row"><span class="label">Date</span><span class="value" id="sum-date">—</span></div>
+        <div class="summary-row"><span class="label">Heure</span><span class="value" id="sum-time">—</span></div>
+        <div class="summary-row"><span class="label">Service</span><span class="value" id="sum-service">—</span></div>
+        <div class="summary-row"><span class="label">Lieu</span><span class="value" id="sum-location">—</span></div>
+        <div class="summary-row"><span class="label">Prix</span><span class="price-value" id="sum-price">—</span></div>
+      </div>
+    </div>
+    <div style="padding:0 24px">
+      <button class="btn-primary" style="width:100%;padding:18px;font-size:16px" onclick="confirmBooking()">✓ Confirmer</button>
+      <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="goStep(1)">Modifier</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon">🏠</div><div class="nav-label">ACCUEIL</div></div>
+    <div class="nav-item active" onclick="showScreen('booking')"><div class="nav-icon">📅</div><div class="nav-label">RÉSERVER</div></div>
+    <div class="nav-item" onclick="showScreen('admin')"><div class="nav-icon">✂️</div><div class="nav-label">BARBIER</div></div>
+  </div>
+</div>
+
+<!-- ── SUCCESS ── -->
+<div class="screen" id="success">
+  <div class="success-ring">✓</div>
+  <h2>C'EST BON !</h2>
+  <p>Votre réservation est confirmée.<br>TYF a été notifié et vous confirmera par message.</p>
+  <div class="booking-ref">
+    <div class="ref-label">CODE DE RÉSERVATION</div>
+    <div class="ref-code" id="ref-code">TYF-0000</div>
+  </div>
+  <div id="success-summary" style="width:100%;background:var(--surface);border:1px solid #252525;border-radius:var(--radius);padding:16px;font-size:13px;line-height:1.8"></div>
+  <button class="btn-ghost" onclick="showScreen('login')">Espace barbier</button>
+</div>
+
+<!-- ── ADMIN ── -->
+
+  <!-- ── LOGIN BARBIER ── -->
+  <div class="screen" id="login">
+    <div style="padding:56px 24px">
+      <h2 style="font-family:'Bebas Neue';color:var(--gold);letter-spacing:2px">ACCÈS BARBIER</h2>
+
+      <div class="name-section" style="margin-top:30px">
+        <label>IDENTIFIANT</label>
+        <input class="name-input" id="login-id" type="text" placeholder="admin">
+      </div>
+
+      <div class="name-section">
+        <label>MOT DE PASSE</label>
+        <input class="name-input" id="login-pass" type="password" placeholder="••••••">
+      </div>
+
+      <div id="login-error" style="color:var(--danger);font-size:13px;padding:0 24px;display:none">
+        Identifiants incorrects
+      </div>
+
+      <div style="padding:24px">
+        <button class="btn-primary" style="width:100%" onclick="loginBarber()">Se connecter</button>
+        <button class="btn-ghost" style="width:100%;margin-top:10px" onclick="showScreen('home')">Retour</button>
+      </div>
+    </div>
+  </div>
+<div class="screen" id="admin">
+  <div class="admin-header">
+    <h2>✂ ESPACE TYF</h2>
+    <p>Tableau de bord barbier</p>
+  </div>
+
+  <div id="notif-area"></div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="stat-today">3</div><div class="stat-label">Aujourd'hui</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-week">12</div><div class="stat-label">Cette semaine</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-revenue">120€</div><div class="stat-label">Revenus</div></div>
+  </div>
+
+  <div class="section-title">Nouvelles réservations</div>
+  <div class="bookings-list" id="bookings-list">
+    <div class="booking-item">
+      <div class="booking-time-badge"><div class="btime">14:00</div><div class="bdate">Lun 31 mars</div></div>
+      <div class="booking-info">
+        <div class="booking-name">Kofi A.</div>
+        <div class="booking-tags"><span class="tag tag-salon">Salon</span></div>
+      </div>
+      <div class="booking-price">10€</div>
+    </div>
+    <div class="booking-item">
+      <div class="booking-time-badge"><div class="btime">16:00</div><div class="bdate">Lun 31 mars</div></div>
+      <div class="booking-info">
+        <div class="booking-name">Marcus D.</div>
+        <div class="booking-tags"><span class="tag tag-home">Domicile</span></div>
+      </div>
+      <div class="booking-price">15€</div>
+    </div>
+  </div>
+
+  <div class="section-title">Gérer mes disponibilités</div>
+  <div class="dispo-section" id="dispo-section"></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon">🏠</div><div class="nav-label">ACCUEIL</div></div>
+    <div class="nav-item" onclick="showScreen('booking')"><div class="nav-icon">📅</div><div class="nav-label">RÉSERVER</div></div>
+    <div class="nav-item active" onclick="showScreen('admin')"><div class="nav-icon">✂️</div><div class="nav-label">BARBIER</div></div>
+  </div>
+</div>
+
+</div><!-- /phone-wrap -->
+
+<script>
+// ──────────────────────────────
+// STATE
+// ──────────────────────────────
+const state = {
+  currentScreen: 'splash',
+  bookingStep: 1,
+  selectedService: null,
+  selectedDate: null,
+  selectedSlot: null,
+  clientName: '',
+  clientPhone: '',
+  clientAddress: '',
+  calMonth: new Date(2026, 2, 1), // March 2026
+};
+
+// Availability config (barbier's schedule)
+const availability = {
+  1: { open: true, start: '10:00', end: '19:00' }, // Monday
+  2: { open: true, start: '11:00', end: '19:00' }, // Tuesday
+  3: { open: false },                               // Wednesday
+  4: { open: true, start: '10:00', end: '18:00' }, // Thursday
+  5: { open: true, start: '10:00', end: '20:00' }, // Friday
+  6: { open: true, start: '09:00', end: '17:00' }, // Saturday
+  0: { open: false },                               // Sunday
+};
+
+const bookedSlots = {
+  '2026-03-31': ['10:00', '11:00'],
+  '2026-04-01': ['15:00'],
+  '2026-04-04': ['14:00', '16:00'],
+};
+
+const bookings = [];
+
+// ──────────────────────────────
+// NAVIGATION
+// ──────────────────────────────
+function showScreen(id) {
+  if (id === 'admin' && !isBarberLogged) {
+    id = 'login';
+  }
+
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  state.currentScreen = id;
+
+  if (id === 'booking') { renderCalendar(); goStep(1); }
+  if (id === 'admin') renderAdmin();
+}
+
+// ──────────────────────────────
+// SERVICE SELECTION
+// ──────────────────────────────
+function selectService(type) {
+  state.selectedService = type;
+  ['salon','home','salon2'].forEach(t => document.getElementById('card-'+t).classList.remove('selected'));
+  document.getElementById('card-'+type).classList.add('selected');
+}
+
+function goBooking() {
+  if (!state.selectedService) selectService('salon');
+  showScreen('booking');
+}
+
+// ──────────────────────────────
+// BOOKING STEPS
+// ──────────────────────────────
+function goStep(n) {
+  state.bookingStep = n;
+  document.querySelectorAll('.booking-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('bstep'+n).classList.add('active');
+
+  // Update step dots
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('sdot'+i);
+    dot.classList.remove('active','done');
+    if (i === n) dot.classList.add('active');
+    else if (i < n) dot.classList.add('done');
+  });
+
+  if (n === 2) renderStep2();
+  if (n === 3) renderStep3();
+}
+
+function bookBack() {
+  if (state.bookingStep > 1) goStep(state.bookingStep - 1);
+  else showScreen('home');
+}
+
+function renderStep2() {
+  const services = {
+    salon:  { label: '✂️ Au Salon', loc: 'Residenza Calamandrei', price: '10€' },
+    home:   { label: '🏠 À Domicile', loc: 'Votre adresse', price: '15€' },
+    salon2: { label: '🎨 Coloriste', loc: 'Residenza Calamandrei', price: '20€' },
+  };
+  const s = services[state.selectedService || 'salon'];
+  document.getElementById('chosen-service-display').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:600;font-size:15px;margin-bottom:4px">${s.label}</div>
+        <div style="font-size:12px;color:var(--text-muted)">${s.loc}</div>
+      </div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold)">${s.price}</div>
+    </div>
+  `;
+  const homeAddr = document.getElementById('home-address-section');
+  homeAddr.style.display = state.selectedService === 'home' ? 'block' : 'none';
+}
+
+function renderStep3() {
+  const name = document.getElementById('client-name').value || '—';
+  const services = {
+    salon:  { label: 'Coupe au salon', loc: 'Residenza Calamandrei', price: '10€' },
+    home:   { label: 'Coupe à domicile', loc: document.getElementById('client-address').value || '—', price: '15€' },
+    salon2: { label: 'Coloriste', loc: 'Residenza Calamandrei', price: '20€' },
+  };
+  const s = services[state.selectedService || 'salon'];
+  const months = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  const d = state.selectedDate;
+  const dateStr = d ? `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}` : '—';
+
+  document.getElementById('sum-name').textContent = name;
+  document.getElementById('sum-date').textContent = dateStr;
+  document.getElementById('sum-time').textContent = state.selectedSlot || '—';
+  document.getElementById('sum-service').textContent = s.label;
+  document.getElementById('sum-location').textContent = s.loc;
+  document.getElementById('sum-price').textContent = s.price;
+}
+
+function confirmBooking() {
+  const code = 'TYF-' + Math.floor(1000 + Math.random() * 9000);
+  const name = document.getElementById('client-name').value || 'Client';
+  const services = {
+    salon:  { label: 'Coupe au salon', price: '10€', isHome: false },
+    home:   { label: 'Coupe à domicile', price: '15€', isHome: true },
+    salon2: { label: 'Coloriste', price: '20€', isHome: false },
+  };
+  const s = services[state.selectedService || 'salon'];
+  const months = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  const d = state.selectedDate;
+  const dateStr = d ? `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}` : '—';
+
+  // Store booking
+  bookings.unshift({ code, name, date: dateStr, time: state.selectedSlot, service: s, isHome: s.isHome });
+
+  document.getElementById('ref-code').textContent = code;
+  document.getElementById('success-summary').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div>📅 <strong>${dateStr}</strong> à <strong>${state.selectedSlot}</strong></div>
+      <div>✂️ ${s.label} — <strong style="color:var(--gold)">${s.price}</strong></div>
+      ${s.isHome ? `<div>📍 ${document.getElementById('client-address').value || '—'}</div>` : '<div>📍 Residenza Calamandrei</div>'}
+    </div>
+  `;
+
+  showScreen('success');
+  triggerNotif(name, dateStr, state.selectedSlot, s);
+}
+
+// ──────────────────────────────
+// CALENDAR
+// ──────────────────────────────
+function renderCalendar() {
+  const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const m = state.calMonth;
+  document.getElementById('cal-month-label').textContent = `${months[m.getMonth()]} ${m.getFullYear()}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(m.getFullYear(), m.getMonth(), 1);
+  const lastDay  = new Date(m.getFullYear(), m.getMonth()+1, 0);
+  const startDow = (firstDay.getDay() + 6) % 7; // Mon=0
+
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  for (let i = 0; i < startDow; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell empty';
+    grid.appendChild(cell);
+  }
+
+  for (let day = 1; day <= lastDay.getDate(); day++) {
+    const date = new Date(m.getFullYear(), m.getMonth(), day);
+    const dow = date.getDay();
+    const avail = availability[dow];
+    const isPast = date < today;
+    const cell = document.createElement('div');
+    cell.textContent = day;
+
+    const isToday = date.toDateString() === today.toDateString();
+    const isSelected = state.selectedDate && date.toDateString() === state.selectedDate.toDateString();
+
+    if (isPast || !avail.open) {
+      cell.className = 'cal-cell unavailable';
+    } else {
+      cell.className = 'cal-cell available' + (isToday ? ' today' : '') + (isSelected ? ' selected' : '');
+      cell.onclick = () => selectDate(date);
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function changeMonth(dir) {
+  state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth() + dir, 1);
+  state.selectedDate = null;
+  state.selectedSlot = null;
+  document.getElementById('time-section').style.display = 'none';
+  document.getElementById('btn-step1').disabled = true;
+  document.getElementById('btn-step1').style.opacity = '0.4';
+  renderCalendar();
+}
+
+function selectDate(date) {
+  state.selectedDate = date;
+  state.selectedSlot = null;
+  renderCalendar();
+  renderSlots(date);
+}
+
+function renderSlots(date) {
+  const dow = date.getDay();
+  const avail = availability[dow];
+  if (!avail.open) return;
+
+  const ts = document.getElementById('time-section');
+  ts.style.display = 'block';
+
+  const months = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  document.getElementById('time-section-title').textContent = `${date.getDate()} ${months[date.getMonth()]}`;
+  document.getElementById('time-section-sub').textContent = 'Choisissez un créneau';
+
+  const dateKey = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  const booked = bookedSlots[dateKey] || [];
+
+  const [sh, sm] = avail.start.split(':').map(Number);
+  const [eh, em] = avail.end.split(':').map(Number);
+  const slots = [];
+  let h = sh, mn = sm;
+  while (h < eh || (h === eh && mn < em)) {
+    slots.push(`${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')}`);
+    mn += 60; if (mn >= 60) { h++; mn -= 60; }
+  }
+
+  const grid = document.getElementById('slots-grid');
+  grid.innerHTML = '';
+  slots.forEach(slot => {
+    const el = document.createElement('div');
+    const isTaken = booked.includes(slot);
+    el.className = 'slot' + (isTaken ? ' taken' : '') + (state.selectedSlot === slot ? ' selected' : '');
+    el.textContent = slot;
+    if (!isTaken) el.onclick = () => selectSlot(slot);
+    grid.appendChild(el);
+  });
+}
+
+function selectSlot(slot) {
+  state.selectedSlot = slot;
+  document.querySelectorAll('.slot').forEach(el => {
+    el.classList.remove('selected');
+    if (el.textContent === slot) el.classList.add('selected');
+  });
+  const btn = document.getElementById('btn-step1');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+
+// ──────────────────────────────
+// ADMIN
+// ──────────────────────────────
+const days = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const dayOrder = [1,2,3,4,5,6,0];
+
+function renderAdmin() {
+  renderDispo();
+  renderBookingsList();
+  updateStats();
+}
+
+function renderDispo() {
+  const section = document.getElementById('dispo-section');
+  section.innerHTML = '';
+  dayOrder.forEach(dow => {
+    const a = availability[dow];
+    const div = document.createElement('div');
+    div.className = 'dispo-day';
+    div.innerHTML = `
+      <div class="dispo-day-header" onclick="toggleDay(${dow})">
+        <div class="dispo-day-name">${days[dow]}</div>
+        <button class="dispo-toggle ${a.open ? 'on' : ''}" id="toggle-${dow}" onclick="e=>{e.stopPropagation();toggleDay(${dow})}"></button>
+      </div>
+      <div class="dispo-hours ${a.open ? 'open' : ''}" id="hours-${dow}">
+        <div class="time-input-group">
+          <span>De</span>
+          <input class="time-input" type="time" value="${a.start || '10:00'}" onchange="updateHours(${dow},'start',this.value)">
+        </div>
+        <div class="time-input-group">
+          <span>à</span>
+          <input class="time-input" type="time" value="${a.end || '18:00'}" onchange="updateHours(${dow},'end',this.value)">
+        </div>
+      </div>
+    `;
+    section.appendChild(div);
+  });
+}
+
+function toggleDay(dow) {
+  availability[dow].open = !availability[dow].open;
+  if (!availability[dow].start) { availability[dow].start='10:00'; availability[dow].end='18:00'; }
+  document.getElementById('toggle-'+dow).classList.toggle('on', availability[dow].open);
+  document.getElementById('hours-'+dow).classList.toggle('open', availability[dow].open);
+}
+
+function updateHours(dow, key, val) { availability[dow][key] = val; }
+
+function renderBookingsList() {
+  const list = document.getElementById('bookings-list');
+  if (bookings.length === 0) return;
+  const newItems = bookings.map(b => `
+    <div class="booking-item" style="animation:slideIn 0.4s ease">
+      <div class="booking-time-badge">
+        <div class="btime">${b.time}</div>
+        <div class="bdate">${b.date}</div>
+      </div>
+      <div class="booking-info">
+        <div class="booking-name">${b.name}</div>
+        <div class="booking-tags">
+          <span class="tag ${b.isHome ? 'tag-home' : 'tag-salon'}">${b.isHome ? 'Domicile' : 'Salon'}</span>
+        </div>
+      </div>
+      <div class="booking-price">${b.service.price}</div>
+    </div>
+  `).join('');
+  list.innerHTML = newItems + list.innerHTML;
+}
+
+let notifShown = false;
+function triggerNotif(name, date, time, service) {
+  const area = document.getElementById('notif-area');
+  area.innerHTML = `
+    <div class="notif-banner">
+      <div class="notif-dot"></div>
+      <div class="notif-text">
+        <strong>🔔 Nouvelle réservation !</strong><br>
+        <strong>${name}</strong> — ${date} à <strong>${time}</strong><br>
+        ${service.label} · <strong style="color:var(--gold)">${service.price}</strong>
+      </div>
+    </div>
+  `;
+}
+
+function updateStats() {
+  const total = 3 + bookings.length;
+  const revenue = 120 + bookings.reduce((acc, b) => acc + parseInt(b.service.price), 0);
+  document.getElementById('stat-today').textContent = total;
+  document.getElementById('stat-revenue').textContent = revenue + '€';
+  // ──────────────────────────────
+// AUTH BARBIER
+// ──────────────────────────────
+  const barberAuth = {
+    id: "dsutoscana",
+    pass: "123421"
+  };
+
+  let isBarberLogged = false;
+
+  function loginBarber() {
+    const id = document.getElementById('login-id').value;
+    const pass = document.getElementById('login-pass').value;
+
+    if (id === barberAuth.id && pass === barberAuth.pass) {
+      isBarberLogged = true;
+      document.getElementById('login-error').style.display = 'none';
+      showScreen('admin');
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  }
+}
+</script>
+</body>
+</html>
